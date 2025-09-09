@@ -1,0 +1,8 @@
+@echo off
+set URL=https://en.wikipedia.org/wiki/Nigga\set INTERVAL=1
+
+:loop
+echo Opening %URL% at %DATE% %TIME%
+start "" "%URL%"
+timeout /t %INTERVAL% /nobreak
+goto loop
