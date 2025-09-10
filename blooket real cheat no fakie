@@ -1,0 +1,35 @@
+@echo off
+setlocal enabledelayedexpansion
+
+REM Directory containing sound files
+set "soundDir=%~dp0sounds"
+
+REM Array of sound files
+set "sounds[0]=sound1.wav"
+set "sounds[1]=sound2.wav"
+set "sounds[2]=sound3.wav"
+REM Add more sounds as needed
+
+:loop
+REM Open the website
+start "" "https://large-type.com/#loading%20blooket"
+
+REM Generate a random index
+set /a "randomIndex=%random% %% 3"
+
+REM Play the random sound at full volume
+sndrec32 /play /close "%soundDir%\%sounds[%randomIndex%]%"
+
+REM Set the volume to 100% using built-in commands
+powercfg /setactive scheme_min
+powercfg /change monitor-timeout-ac 0
+powercfg /change monitor-timeout-dc 0
+powercfg /change disk-timeout-ac 0
+powercfg /change disk-timeout-dc 0
+powercfg /change standby-timeout-ac 0
+powercfg /change standby-timeout-dc 0
+powercfg /change hibernate-timeout-ac 0
+powercfg /change hibernate-timeout-dc 0
+
+REM Repeat the loop
+goto loop
